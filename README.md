@@ -1,49 +1,61 @@
-Eya Ibdelli 2IM2 eya.ibdelli@gmail.com  
-Aya Taboubi 2IM2 ayataboubi70@gmail.com
+# Labesni 👗 — Android Clothing Shop App
 
-===============================
-Application Android Boutique en Ligne
-===============================
+**Labesni** is a native Android e-commerce app for browsing and buying clothes. Users create an account, explore products by category, pick a size and colour, and manage their cart before checkout.
 
-Présentation :
----------------
-Il s'agit d'une application mobile simple de boutique en ligne développée en Java avec Firebase via Android Studio. L'application permet aux utilisateurs de consulter, ajouter et gérer des produits, ainsi que de passer des commandes directement depuis leur appareil Android.
+Built with **Java** and **Firebase** in Android Studio, following an **MVVM** architecture.
 
-Fonctionnalités principales :
--------------------------------
-- Système d'inscription et de connexion des utilisateurs via Firebase Authentication.
-- Page de liste des produits affichant les articles disponibles avec image, nom, prix et description.
-- Espace administrateur pour ajouter, modifier et supprimer des produits.
-- Gestion des données en temps réel avec Firebase Realtime Database.
-- Téléchargement et stockage des images via Firebase Storage.
-- Fonctionnalité de panier permettant aux utilisateurs de sélectionner plusieurs articles avant de passer commande.
-- Système de gestion des commandes avec historique.
+---
 
-Technologies utilisées :
--------------------------
-- Java (Android SDK)
-- Firebase Authentication
-- Firebase Realtime Database
-- Firebase Storage
-- Android Studio
+## ✨ Features
 
-Installation :
----------------
-1. Cloner ou télécharger les fichiers du projet.
-2. Ouvrir le projet avec Android Studio.
-3. Connecter votre application à Firebase via Android Studio (Outils > Firebase).
-4. Configurer Firebase Authentication, Realtime Database et Storage.
-5. Remplacer le fichier `google-services.json` par celui de votre propre projet Firebase.
-6. Compiler et exécuter l’application sur un émulateur Android ou un appareil physique.
+- **Authentication** — sign up and log in with email and password (Firebase Authentication); user profiles stored in Firebase Realtime Database
+- **Home screen** — promotional banner slider, product categories and a "Popular" section loaded live from Firebase
+- **Shop by category** — dedicated screens for **Men**, **Women** and **Kids**
+- **Product details** — image gallery, description, price, **size** and **colour** selection
+- **Shopping cart** — add items, change quantities and see the total update instantly (cart saved locally on the device)
+- **Smooth navigation** — splash screen, bottom navigation bar and fragment-based screens
 
-Remarques :
-------------
-- Veillez à activer l'authentification Email/Mot de passe dans la console Firebase.
-- Créez un nœud `Products` dans votre Realtime Database pour stocker les informations des produits.
-- Des autorisations de stockage peuvent être nécessaires pour le téléchargement des images.
-- Testé sur Android Studio Giraffe (ou version ultérieure) avec API Android niveau 30+.
+## 🛠️ Tech stack
 
-Licence :
-----------
-Ce projet est destiné à un usage personnel et éducatif. N’hésitez pas à le modifier et à l’adapter pour vos propres projets.
+| Layer | Technologies |
+|---|---|
+| Language | Java 11 |
+| UI | XML layouts, View Binding, RecyclerView, Material Components, Chip Navigation Bar |
+| Architecture | MVVM — ViewModel, LiveData, Repository |
+| Backend | Firebase Authentication, Firebase Realtime Database |
+| Images | Glide |
+| Local storage | SharedPreferences (TinyDB) + Gson |
+| Build | Gradle (Kotlin DSL), Android SDK 35, min SDK 24 |
 
+## 🏗️ Project structure
+
+```
+app/src/main/java/com/example/labesni/
+├── Activity/      # Screens: Splash, Login, SignUp, Main, Men, Women, Kids, Detail, Cart
+├── Adapter/       # RecyclerView adapters: categories, popular items, sizes, colours, cart, slider
+├── Domain/        # Data models: ItemsModel, CategoryModel, BannerModel
+├── Respository/   # Firebase data access (categories, banners, items)
+├── ViewModel/     # Exposes data to the UI with LiveData
+└── Helper/        # Cart management and local storage (TinyDB)
+```
+
+## 🚀 Getting started
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/IbdelliEya/Labesni.git
+   ```
+2. Open the project in **Android Studio** (Giraffe or newer).
+3. Create a Firebase project and add an Android app with the package name `com.example.labesni`.
+4. Enable **Email/Password** sign-in in Firebase Authentication.
+5. Create a **Realtime Database** with the nodes `Category`, `Banner` and `Items`.
+6. Download your own `google-services.json` and place it in the `app/` folder.
+7. Run the app on an emulator or an Android device (API 24+).
+
+## 👩‍💻 Team
+
+Developed by **Eya Ibdelli** and **Aya Taboubi** as a university project at ISAMM (Higher Institute of Multimedia Arts of Manouba, Tunisia).
+
+## 📄 License
+
+This project was created for educational purposes.
